@@ -1,2 +1,9 @@
-# VST3_MIDI2.0_test_results
-VST 3 プラグインの MIDI 2.0 機能検証結果
+# VST 3 プラグインの MIDI 2.0 機能検証結果
+
+Windows 版 Cubase 16 において，VST 3 プラグインから使用できる MIDI 2.0 の機能を検証した．
+
+検証結果を VST3 MIDI 2.0 test.md に示す．
+
+また，参考のため，検証で使用した VST3 プラグインのイベント，パラメータのダンプツールを VST3Dump ディレクトリ配下に公開する．
+
+
