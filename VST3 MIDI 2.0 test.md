@@ -33,11 +33,12 @@ MIDI 1.0 のチャネル単位のコントロールはパラメータとして�
 プラグインは MIDI ノート，ノート単位のコントロール，SysEx7 をイベントとして出力する．
 MIDI 1.0 のチャネル単位のコントロールも LegacyMIDICCOut によりイベントとして出力する．
 
-{: align="center"}
-![Fig1](figs/Fig1.png)
-{: align="center"}
+<div align="center">
+<img src="figs/Fig1.png">
+</div>
+<p align="center">
 図1: VST 3 プラグインの MIDI 関連アーキテクチャの概略．
-{: align="left"}
+</p>
 
 IMidiMapping2 は IMidiMapping のリプレースであり， MIDI 2.0 対応のために 2025/10 にリリースされた VST SDK 3.8.0 で追加された．
 これはコントロールとパラメータの双方向の変換を規定する．
@@ -53,11 +54,12 @@ Note Expression とは Cubase のキーエディタにおいて MIDI ノート�
 
 Cubase 16 の VST 3 プラグインにおいて，サポートされている MIDI 2.0 メッセージとその入出力方法を以下の表に示す．
 
-{: align="center"}
+<p align="center">
 表 1: Cubase 16 における VST 3 プラグインの MIDI 2.0 機能検証結果．
-{: align="center"}
-![tbl1](figs/Tbl1.png)
-{: align="left"}
+</p>
+<div align="center">
+<img src="figs/Tbl1.png">
+</div>
 
 * Cubase 16 の次のリリースにおいて，Registered Per-Note Controller, Assignable Per-Note Controller の
 入出力イベントは NoteExpressionIntValueEvent に変更となる予定である.
@@ -90,11 +92,12 @@ Min-Center-Max Scaling はこれをビットシフト演算で実現する．
 逆の場合 (upscaling) は下図に示す様に，変換前の値が中央値以下の場合は左ビットシフトで，
 中央値を超える場合は左ビットシフトし，その後に変換前の値の MSB を省いたビットパタンを繰り返す．
 
-{: align="center"}
-![Fig2](figs/Fig2.png)  
-{: align="center"}
+<div align="center">
+<img src="figs/Fig2.png">
+</div>
+<p align="center">
 図 2: Min-Center-Max Scaling における upscaling の例. [2] より引用．
-{: align="left"}
+</p>
 
 この結果，変換前後の値の対応関係は，最小値から中央値までは線形，中央値を超える場合は線形とはならず，
 かつ中央値以下の場合と比較して分解能が低下する．
@@ -110,12 +113,10 @@ VST 3 のホストは，MIDI メッセージを受信し，プラグインにイ
 ここで，MIDI 1.0 と MIDI 2.0 では正規化された中央値が異なる問題が発生する．
 NoteOn/Off velocityを例として，正規化された 7bit と 16bit の整数値の中央値を以下に示す．
 
-{: align="center"}
+<p align="center">
 $$\frac{64}{127} = 0.5039370...$$
-
-{: align="center"}
 $$\frac{32,768}{65,535} = 0.5000076...$$
-{: align="left"}
+</p>
 
 MIDI 1.0 と 2.0 のプロトコル変換規定の考え方に基づけば，これらの中央値は一致しなければならない．
 しかし，上記の正規化された中央値は異なる．
